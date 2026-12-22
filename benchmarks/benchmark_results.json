@@ -1,0 +1,1006 @@
+{
+  "benchmarks": [
+    {
+      "name": "PHerc0139_inner_w23-34",
+      "origin_zyx": [
+        4500,
+        2450,
+        2450
+      ],
+      "shape_zyx": [
+        32,
+        512,
+        512
+      ],
+      "gt_meshes": [
+        "w023",
+        "w024",
+        "w025",
+        "w026",
+        "w027",
+        "w028",
+        "w029",
+        "w030",
+        "w031",
+        "w032",
+        "w033",
+        "w034"
+      ],
+      "timings_sec": {
+        "stage1_sheetlets": 4.559,
+        "stage2_rays": 0.381,
+        "stage3_cohomology": 0.303,
+        "total": 5.244
+      },
+      "stats": {
+        "sheetlets": {
+          "fg_voxels": 1420077,
+          "ridge_voxels": 506057,
+          "clean_voxels": 505179,
+          "merger_voxels": 878,
+          "merger_fraction": 0.0017349824229286423,
+          "atoms": 1928,
+          "lateral_edges": 5407,
+          "sheet_components": 37,
+          "median_half_thickness": 1.7320507764816284
+        },
+        "rays": {
+          "raw_pairs": 5949,
+          "prelim_pairs": 4577,
+          "edges": 4394,
+          "single_hop_proposals": 4394,
+          "double_hop_proposals": 0,
+          "rejected_spacing_ratio": 183,
+          "global_median_spacing": 14.0,
+          "reciprocal_fraction": 0.7328174783796085
+        },
+        "cohomology": {
+          "edges_in": 9801,
+          "edges_active": 9570,
+          "edges_certified": 9567,
+          "rel_edges_in": 4394,
+          "rel_edges_active": 4199,
+          "rel_edges_certified": 4198,
+          "same_edges_in": 5407,
+          "same_edges_active": 5371,
+          "same_edges_certified": 5369,
+          "initial_frustrated_edges": 227,
+          "repaired_edges": 69,
+          "pruned_edges": 231,
+          "final_bad_chords": 0,
+          "certified_components": 3
+        }
+      },
+      "relative_1hop": {
+        "naive_radial": {
+          "total_pairs": 17697,
+          "matched_pairs": 7361,
+          "exact_precision": 0.9381877462301318,
+          "abs_err_0": 6906,
+          "abs_err_1": 455,
+          "abs_err_ge2": 0,
+          "mae": 0.06181225376986822
+        },
+        "ablation_no_cohom": {
+          "total_pairs": 4394,
+          "matched_pairs": 1645,
+          "exact_precision": 0.9525835866261398,
+          "abs_err_0": 1567,
+          "abs_err_1": 78,
+          "abs_err_ge2": 0,
+          "mae": 0.04741641337386018
+        },
+        "cohomowind": {
+          "w>=0": {
+            "total_pairs": 4199,
+            "matched_pairs": 1581,
+            "exact_precision": 0.9512966476913346,
+            "abs_err_0": 1504,
+            "abs_err_1": 77,
+            "abs_err_ge2": 0,
+            "mae": 0.048703352308665404
+          },
+          "w>=1": {
+            "total_pairs": 4198,
+            "matched_pairs": 1581,
+            "exact_precision": 0.9512966476913346,
+            "abs_err_0": 1504,
+            "abs_err_1": 77,
+            "abs_err_ge2": 0,
+            "mae": 0.048703352308665404
+          },
+          "w>=2": {
+            "total_pairs": 4196,
+            "matched_pairs": 1581,
+            "exact_precision": 0.9512966476913346,
+            "abs_err_0": 1504,
+            "abs_err_1": 77,
+            "abs_err_ge2": 0,
+            "mae": 0.048703352308665404
+          }
+        }
+      },
+      "same_winding": {
+        "raw_26cc": {
+          "total_pairs": 1200,
+          "matched_pairs": 431,
+          "exact_precision": 0.8839907192575406,
+          "abs_err_0": 381,
+          "abs_err_1": 50,
+          "abs_err_ge2": 0,
+          "mae": 0.11600928074245939
+        },
+        "ablation_no_cohom": {
+          "total_pairs": 5407,
+          "matched_pairs": 2181,
+          "exact_precision": 0.994956441999083,
+          "abs_err_0": 2170,
+          "abs_err_1": 11,
+          "abs_err_ge2": 0,
+          "mae": 0.0050435580009170105
+        },
+        "cohomowind": {
+          "w>=0": {
+            "total_pairs": 5371,
+            "matched_pairs": 2173,
+            "exact_precision": 0.9949378739070409,
+            "abs_err_0": 2162,
+            "abs_err_1": 11,
+            "abs_err_ge2": 0,
+            "mae": 0.0050621260929590425
+          },
+          "w>=1": {
+            "total_pairs": 5369,
+            "matched_pairs": 2173,
+            "exact_precision": 0.9949378739070409,
+            "abs_err_0": 2162,
+            "abs_err_1": 11,
+            "abs_err_ge2": 0,
+            "mae": 0.0050621260929590425
+          },
+          "w>=2": {
+            "total_pairs": 5364,
+            "matched_pairs": 2171,
+            "exact_precision": 0.9949332105020727,
+            "abs_err_0": 2160,
+            "abs_err_1": 11,
+            "abs_err_ge2": 0,
+            "mae": 0.005066789497927222
+          }
+        }
+      },
+      "multihop": {
+        "naive_radial": {
+          "hop_1": {
+            "count": 7361,
+            "exact_precision": 0.9381877462301318,
+            "mae": 0.06181225376986822
+          },
+          "hop_2": {
+            "count": 6489,
+            "exact_precision": 0.8420403760209585,
+            "mae": 0.15795962397904145
+          },
+          "hop_3_to_5": {
+            "count": 14856,
+            "exact_precision": 0.688947226709747,
+            "mae": 0.3110527732902531
+          },
+          "hop_6_plus": {
+            "count": 11479,
+            "exact_precision": 0.5634637163515985,
+            "mae": 0.4365362836484014
+          },
+          "all_nonzero": {
+            "count": 40185,
+            "exact_precision": 0.7234789100410601,
+            "mae": 0.2765210899589399
+          }
+        },
+        "cohomowind_w1": {
+          "hop_0_same": {
+            "count": 184,
+            "exact_precision": 0.875,
+            "mae": 0.125
+          },
+          "hop_1": {
+            "count": 349,
+            "exact_precision": 0.836676217765043,
+            "mae": 0.16332378223495703
+          },
+          "hop_2": {
+            "count": 303,
+            "exact_precision": 0.7392739273927392,
+            "mae": 0.2607260726072607
+          },
+          "hop_3_to_5": {
+            "count": 726,
+            "exact_precision": 0.6652892561983471,
+            "mae": 0.3347107438016529
+          },
+          "hop_6_plus": {
+            "count": 435,
+            "exact_precision": 0.4068965517241379,
+            "mae": 0.593103448275862
+          },
+          "all_nonzero": {
+            "count": 1813,
+            "exact_precision": 0.6486486486486487,
+            "mae": 0.35135135135135137
+          }
+        }
+      },
+      "export": {
+        "relative_windings_json": "benchmarks/exports/PHerc0139_inner/relative_windings.json",
+        "same_windings_json": "benchmarks/exports/PHerc0139_inner/same_windings.json",
+        "summary": {
+          "relative_collections": 653,
+          "relative_points": 4851,
+          "relative_pairs": 47319,
+          "same_collections": 740,
+          "same_points": 5921,
+          "max_relative_span": 18,
+          "mean_relative_chain_len": 7.428790199081164,
+          "mean_same_chain_len": 8.001351351351351
+        }
+      },
+      "figure": "benchmarks/figures/fig1_pherc0139_inner.png"
+    },
+    {
+      "name": "PHerc0139_outer_w47-54",
+      "origin_zyx": [
+        4500,
+        3100,
+        1520
+      ],
+      "shape_zyx": [
+        32,
+        512,
+        512
+      ],
+      "gt_meshes": [
+        "w047",
+        "w048",
+        "w049",
+        "w050",
+        "w051",
+        "w052",
+        "w053",
+        "w054"
+      ],
+      "timings_sec": {
+        "stage1_sheetlets": 5.462,
+        "stage2_rays": 0.505,
+        "stage3_cohomology": 0.525,
+        "total": 6.491
+      },
+      "stats": {
+        "sheetlets": {
+          "fg_voxels": 1805642,
+          "ridge_voxels": 690742,
+          "clean_voxels": 682508,
+          "merger_voxels": 8234,
+          "merger_fraction": 0.0119205144612605,
+          "atoms": 2753,
+          "lateral_edges": 7490,
+          "sheet_components": 84,
+          "median_half_thickness": 1.4142135381698608
+        },
+        "rays": {
+          "raw_pairs": 9391,
+          "prelim_pairs": 6646,
+          "edges": 6414,
+          "single_hop_proposals": 6414,
+          "double_hop_proposals": 0,
+          "rejected_spacing_ratio": 232,
+          "global_median_spacing": 12.5,
+          "reciprocal_fraction": 0.7507015902712816
+        },
+        "cohomology": {
+          "edges_in": 13904,
+          "edges_active": 13495,
+          "edges_certified": 13489,
+          "rel_edges_in": 6414,
+          "rel_edges_active": 6126,
+          "rel_edges_certified": 6120,
+          "same_edges_in": 7490,
+          "same_edges_active": 7369,
+          "same_edges_certified": 7369,
+          "initial_frustrated_edges": 699,
+          "repaired_edges": 310,
+          "pruned_edges": 409,
+          "final_bad_chords": 0,
+          "certified_components": 2
+        }
+      },
+      "relative_1hop": {
+        "naive_radial": {
+          "total_pairs": 21508,
+          "matched_pairs": 4022,
+          "exact_precision": 0.856539035305818,
+          "abs_err_0": 3445,
+          "abs_err_1": 556,
+          "abs_err_ge2": 21,
+          "mae": 0.14942814520139233
+        },
+        "ablation_no_cohom": {
+          "total_pairs": 6414,
+          "matched_pairs": 1160,
+          "exact_precision": 0.8560344827586207,
+          "abs_err_0": 993,
+          "abs_err_1": 161,
+          "abs_err_ge2": 6,
+          "mae": 0.14913793103448275
+        },
+        "cohomowind": {
+          "w>=0": {
+            "total_pairs": 6126,
+            "matched_pairs": 1100,
+            "exact_precision": 0.8854545454545455,
+            "abs_err_0": 974,
+            "abs_err_1": 126,
+            "abs_err_ge2": 0,
+            "mae": 0.11454545454545455
+          },
+          "w>=1": {
+            "total_pairs": 6120,
+            "matched_pairs": 1099,
+            "exact_precision": 0.8862602365787079,
+            "abs_err_0": 974,
+            "abs_err_1": 125,
+            "abs_err_ge2": 0,
+            "mae": 0.11373976342129208
+          },
+          "w>=2": {
+            "total_pairs": 6095,
+            "matched_pairs": 1097,
+            "exact_precision": 0.886052871467639,
+            "abs_err_0": 972,
+            "abs_err_1": 125,
+            "abs_err_ge2": 0,
+            "mae": 0.11394712853236098
+          }
+        }
+      },
+      "same_winding": {
+        "raw_26cc": {
+          "total_pairs": 1200,
+          "matched_pairs": 219,
+          "exact_precision": 0.7534246575342466,
+          "abs_err_0": 165,
+          "abs_err_1": 54,
+          "abs_err_ge2": 0,
+          "mae": 0.2465753424657534
+        },
+        "ablation_no_cohom": {
+          "total_pairs": 7490,
+          "matched_pairs": 1620,
+          "exact_precision": 0.9975308641975309,
+          "abs_err_0": 1616,
+          "abs_err_1": 4,
+          "abs_err_ge2": 0,
+          "mae": 0.0024691358024691358
+        },
+        "cohomowind": {
+          "w>=0": {
+            "total_pairs": 7369,
+            "matched_pairs": 1607,
+            "exact_precision": 0.9975108898568762,
+            "abs_err_0": 1603,
+            "abs_err_1": 4,
+            "abs_err_ge2": 0,
+            "mae": 0.002489110143123833
+          },
+          "w>=1": {
+            "total_pairs": 7369,
+            "matched_pairs": 1607,
+            "exact_precision": 0.9975108898568762,
+            "abs_err_0": 1603,
+            "abs_err_1": 4,
+            "abs_err_ge2": 0,
+            "mae": 0.002489110143123833
+          },
+          "w>=2": {
+            "total_pairs": 7355,
+            "matched_pairs": 1604,
+            "exact_precision": 0.9981296758104738,
+            "abs_err_0": 1601,
+            "abs_err_1": 3,
+            "abs_err_ge2": 0,
+            "mae": 0.0018703241895261845
+          }
+        }
+      },
+      "multihop": {
+        "naive_radial": {
+          "hop_1": {
+            "count": 4022,
+            "exact_precision": 0.856539035305818,
+            "mae": 0.14942814520139233
+          },
+          "hop_2": {
+            "count": 3433,
+            "exact_precision": 0.7104573259539761,
+            "mae": 0.3026507427905622
+          },
+          "hop_3_to_5": {
+            "count": 5705,
+            "exact_precision": 0.5435582822085889,
+            "mae": 0.48448729184925504
+          },
+          "hop_6_plus": {
+            "count": 901,
+            "exact_precision": 0.43507214206437295,
+            "mae": 0.6781354051054383
+          },
+          "all_nonzero": {
+            "count": 14061,
+            "exact_precision": 0.6668800227579831,
+            "mae": 0.3566602659839272
+          }
+        },
+        "cohomowind_w1": {
+          "hop_0_same": {
+            "count": 284,
+            "exact_precision": 0.8626760563380281,
+            "mae": 0.13732394366197184
+          },
+          "hop_1": {
+            "count": 493,
+            "exact_precision": 0.77079107505071,
+            "mae": 0.22920892494929007
+          },
+          "hop_2": {
+            "count": 427,
+            "exact_precision": 0.6744730679156908,
+            "mae": 0.3255269320843091
+          },
+          "hop_3_to_5": {
+            "count": 690,
+            "exact_precision": 0.6579710144927536,
+            "mae": 0.34492753623188405
+          },
+          "hop_6_plus": {
+            "count": 99,
+            "exact_precision": 0.8585858585858586,
+            "mae": 0.1414141414141414
+          },
+          "all_nonzero": {
+            "count": 1709,
+            "exact_precision": 0.7062609713282622,
+            "mae": 0.2949093036863663
+          }
+        }
+      },
+      "export": {
+        "relative_windings_json": "benchmarks/exports/PHerc0139_outer/relative_windings.json",
+        "same_windings_json": "benchmarks/exports/PHerc0139_outer/same_windings.json",
+        "summary": {
+          "relative_collections": 938,
+          "relative_points": 7058,
+          "relative_pairs": 71454,
+          "same_collections": 1034,
+          "same_points": 8118,
+          "max_relative_span": 33,
+          "mean_relative_chain_len": 7.524520255863539,
+          "mean_same_chain_len": 7.851063829787234
+        }
+      },
+      "figure": "benchmarks/figures/fig2_pherc0139_outer.png"
+    },
+    {
+      "name": "PHercParis4_L2_w28-37",
+      "origin_zyx": [
+        10000,
+        2768,
+        4172
+      ],
+      "shape_zyx": [
+        32,
+        512,
+        512
+      ],
+      "gt_meshes": [
+        "w028-037"
+      ],
+      "timings_sec": {
+        "stage1_sheetlets": 5.461,
+        "stage2_rays": 0.706,
+        "stage3_cohomology": 0.401,
+        "total": 6.568
+      },
+      "stats": {
+        "sheetlets": {
+          "fg_voxels": 1895890,
+          "ridge_voxels": 658850,
+          "clean_voxels": 654025,
+          "merger_voxels": 4825,
+          "merger_fraction": 0.007323366471882826,
+          "atoms": 2675,
+          "lateral_edges": 7224,
+          "sheet_components": 86,
+          "median_half_thickness": 1.7320507764816284
+        },
+        "rays": {
+          "raw_pairs": 8462,
+          "prelim_pairs": 5817,
+          "edges": 5744,
+          "single_hop_proposals": 5744,
+          "double_hop_proposals": 0,
+          "rejected_spacing_ratio": 73,
+          "global_median_spacing": 11.75,
+          "reciprocal_fraction": 0.7863857938718662
+        },
+        "cohomology": {
+          "edges_in": 12968,
+          "edges_active": 12679,
+          "edges_certified": 12671,
+          "rel_edges_in": 5744,
+          "rel_edges_active": 5562,
+          "rel_edges_certified": 5556,
+          "same_edges_in": 7224,
+          "same_edges_active": 7117,
+          "same_edges_certified": 7115,
+          "initial_frustrated_edges": 549,
+          "repaired_edges": 261,
+          "pruned_edges": 289,
+          "final_bad_chords": 0,
+          "certified_components": 3
+        }
+      },
+      "relative_1hop": {
+        "naive_radial": {
+          "total_pairs": 16575,
+          "matched_pairs": 5234,
+          "exact_precision": 0.5955292319449752,
+          "abs_err_0": 3117,
+          "abs_err_1": 2083,
+          "abs_err_ge2": 34,
+          "mae": 0.41249522353840273
+        },
+        "ablation_no_cohom": {
+          "total_pairs": 5744,
+          "matched_pairs": 2008,
+          "exact_precision": 0.8072709163346613,
+          "abs_err_0": 1621,
+          "abs_err_1": 363,
+          "abs_err_ge2": 24,
+          "mae": 0.20766932270916336
+        },
+        "cohomowind": {
+          "w>=0": {
+            "total_pairs": 5562,
+            "matched_pairs": 1953,
+            "exact_precision": 0.8602150537634409,
+            "abs_err_0": 1680,
+            "abs_err_1": 258,
+            "abs_err_ge2": 15,
+            "mae": 0.15002560163850487
+          },
+          "w>=1": {
+            "total_pairs": 5556,
+            "matched_pairs": 1951,
+            "exact_precision": 0.8600717580727832,
+            "abs_err_0": 1678,
+            "abs_err_1": 258,
+            "abs_err_ge2": 15,
+            "mae": 0.15017939518195797
+          },
+          "w>=2": {
+            "total_pairs": 5536,
+            "matched_pairs": 1939,
+            "exact_precision": 0.8592057761732852,
+            "abs_err_0": 1666,
+            "abs_err_1": 258,
+            "abs_err_ge2": 15,
+            "mae": 0.1511088189788551
+          }
+        }
+      },
+      "same_winding": {
+        "raw_26cc": {
+          "total_pairs": 1200,
+          "matched_pairs": 420,
+          "exact_precision": 0.6595238095238095,
+          "abs_err_0": 277,
+          "abs_err_1": 99,
+          "abs_err_ge2": 44,
+          "mae": 0.45714285714285713
+        },
+        "ablation_no_cohom": {
+          "total_pairs": 7224,
+          "matched_pairs": 2817,
+          "exact_precision": 0.9701810436634718,
+          "abs_err_0": 2733,
+          "abs_err_1": 68,
+          "abs_err_ge2": 16,
+          "mae": 0.03656372026979056
+        },
+        "cohomowind": {
+          "w>=0": {
+            "total_pairs": 7117,
+            "matched_pairs": 2782,
+            "exact_precision": 0.9712437095614666,
+            "abs_err_0": 2702,
+            "abs_err_1": 64,
+            "abs_err_ge2": 16,
+            "mae": 0.03558590941768512
+          },
+          "w>=1": {
+            "total_pairs": 7115,
+            "matched_pairs": 2782,
+            "exact_precision": 0.9712437095614666,
+            "abs_err_0": 2702,
+            "abs_err_1": 64,
+            "abs_err_ge2": 16,
+            "mae": 0.03558590941768512
+          },
+          "w>=2": {
+            "total_pairs": 7095,
+            "matched_pairs": 2772,
+            "exact_precision": 0.9711399711399712,
+            "abs_err_0": 2692,
+            "abs_err_1": 64,
+            "abs_err_ge2": 16,
+            "mae": 0.03571428571428571
+          }
+        }
+      },
+      "multihop": {
+        "naive_radial": {
+          "hop_1": {
+            "count": 5234,
+            "exact_precision": 0.5955292319449752,
+            "mae": 0.41249522353840273
+          },
+          "hop_2": {
+            "count": 4635,
+            "exact_precision": 0.39978425026968717,
+            "mae": 0.6619201725997842
+          },
+          "hop_3_to_5": {
+            "count": 10030,
+            "exact_precision": 0.2564307078763709,
+            "mae": 1.0851445663010968
+          },
+          "hop_6_plus": {
+            "count": 6851,
+            "exact_precision": 0.11399795650270034,
+            "mae": 2.2586483725003648
+          },
+          "all_nonzero": {
+            "count": 26750,
+            "exact_precision": 0.31114018691588785,
+            "mae": 1.1807476635514018
+          }
+        },
+        "cohomowind_w1": {
+          "hop_0_same": {
+            "count": 443,
+            "exact_precision": 0.8577878103837472,
+            "mae": 0.14672686230248308
+          },
+          "hop_1": {
+            "count": 790,
+            "exact_precision": 0.8354430379746836,
+            "mae": 0.17341772151898735
+          },
+          "hop_2": {
+            "count": 732,
+            "exact_precision": 0.7841530054644809,
+            "mae": 0.23497267759562843
+          },
+          "hop_3_to_5": {
+            "count": 1531,
+            "exact_precision": 0.7276290006531678,
+            "mae": 0.286740692357936
+          },
+          "hop_6_plus": {
+            "count": 500,
+            "exact_precision": 0.498,
+            "mae": 0.518
+          },
+          "all_nonzero": {
+            "count": 3553,
+            "exact_precision": 0.7309316070925979,
+            "mae": 0.28342245989304815
+          }
+        }
+      },
+      "export": {
+        "relative_windings_json": "benchmarks/exports/PHercParis4_L2/relative_windings.json",
+        "same_windings_json": "benchmarks/exports/PHercParis4_L2/same_windings.json",
+        "summary": {
+          "relative_collections": 913,
+          "relative_points": 6469,
+          "relative_pairs": 63348,
+          "same_collections": 998,
+          "same_points": 7841,
+          "max_relative_span": 18,
+          "mean_relative_chain_len": 7.0854326396495075,
+          "mean_same_chain_len": 7.856713426853707
+        }
+      },
+      "figure": "benchmarks/figures/fig3_phercparis4_scroll1.png"
+    },
+    {
+      "name": "PHerc1447_w58_60_62",
+      "origin_zyx": [
+        13400,
+        2600,
+        2200
+      ],
+      "shape_zyx": [
+        32,
+        512,
+        512
+      ],
+      "gt_meshes": [
+        "w058",
+        "w060",
+        "w062"
+      ],
+      "timings_sec": {
+        "stage1_sheetlets": 5.01,
+        "stage2_rays": 0.694,
+        "stage3_cohomology": 0.523,
+        "total": 6.228
+      },
+      "stats": {
+        "sheetlets": {
+          "fg_voxels": 1647988,
+          "ridge_voxels": 615719,
+          "clean_voxels": 594962,
+          "merger_voxels": 20757,
+          "merger_fraction": 0.03371180684695454,
+          "atoms": 2365,
+          "lateral_edges": 6383,
+          "sheet_components": 94,
+          "median_half_thickness": 1.4142135381698608
+        },
+        "rays": {
+          "raw_pairs": 7899,
+          "prelim_pairs": 5864,
+          "edges": 5599,
+          "single_hop_proposals": 5599,
+          "double_hop_proposals": 0,
+          "rejected_spacing_ratio": 265,
+          "global_median_spacing": 13.25,
+          "reciprocal_fraction": 0.7356670834077513
+        },
+        "cohomology": {
+          "edges_in": 11982,
+          "edges_active": 11832,
+          "edges_certified": 11814,
+          "rel_edges_in": 5599,
+          "rel_edges_active": 5509,
+          "rel_edges_certified": 5496,
+          "same_edges_in": 6383,
+          "same_edges_active": 6323,
+          "same_edges_certified": 6318,
+          "initial_frustrated_edges": 360,
+          "repaired_edges": 218,
+          "pruned_edges": 150,
+          "final_bad_chords": 0,
+          "certified_components": 1
+        }
+      },
+      "relative_1hop": {
+        "naive_radial": {
+          "total_pairs": 19226,
+          "matched_pairs": 0,
+          "exact_precision": 0.0,
+          "abs_sign_precision": 0.0,
+          "mae": NaN
+        },
+        "ablation_no_cohom": {
+          "total_pairs": 5599,
+          "matched_pairs": 3,
+          "exact_precision": 0.0,
+          "abs_err_0": 0,
+          "abs_err_1": 3,
+          "abs_err_ge2": 0,
+          "mae": 1.0
+        },
+        "cohomowind": {
+          "w>=0": {
+            "total_pairs": 5509,
+            "matched_pairs": 3,
+            "exact_precision": 1.0,
+            "abs_err_0": 3,
+            "abs_err_1": 0,
+            "abs_err_ge2": 0,
+            "mae": 0.0
+          },
+          "w>=1": {
+            "total_pairs": 5496,
+            "matched_pairs": 3,
+            "exact_precision": 1.0,
+            "abs_err_0": 3,
+            "abs_err_1": 0,
+            "abs_err_ge2": 0,
+            "mae": 0.0
+          },
+          "w>=2": {
+            "total_pairs": 5449,
+            "matched_pairs": 3,
+            "exact_precision": 1.0,
+            "abs_err_0": 3,
+            "abs_err_1": 0,
+            "abs_err_ge2": 0,
+            "mae": 0.0
+          }
+        }
+      },
+      "same_winding": {
+        "raw_26cc": {
+          "total_pairs": 1200,
+          "matched_pairs": 64,
+          "exact_precision": 1.0,
+          "abs_err_0": 64,
+          "abs_err_1": 0,
+          "abs_err_ge2": 0,
+          "mae": 0.0
+        },
+        "ablation_no_cohom": {
+          "total_pairs": 6383,
+          "matched_pairs": 466,
+          "exact_precision": 1.0,
+          "abs_err_0": 466,
+          "abs_err_1": 0,
+          "abs_err_ge2": 0,
+          "mae": 0.0
+        },
+        "cohomowind": {
+          "w>=0": {
+            "total_pairs": 6323,
+            "matched_pairs": 466,
+            "exact_precision": 1.0,
+            "abs_err_0": 466,
+            "abs_err_1": 0,
+            "abs_err_ge2": 0,
+            "mae": 0.0
+          },
+          "w>=1": {
+            "total_pairs": 6318,
+            "matched_pairs": 466,
+            "exact_precision": 1.0,
+            "abs_err_0": 466,
+            "abs_err_1": 0,
+            "abs_err_ge2": 0,
+            "mae": 0.0
+          },
+          "w>=2": {
+            "total_pairs": 6290,
+            "matched_pairs": 466,
+            "exact_precision": 1.0,
+            "abs_err_0": 466,
+            "abs_err_1": 0,
+            "abs_err_ge2": 0,
+            "mae": 0.0
+          }
+        }
+      },
+      "multihop": {
+        "naive_radial": {
+          "hop_1": {
+            "count": 0,
+            "exact_precision": 0.0,
+            "mae": NaN
+          },
+          "hop_2": {
+            "count": 925,
+            "exact_precision": 1.0,
+            "mae": 0.0
+          },
+          "hop_3_to_5": {
+            "count": 312,
+            "exact_precision": 1.0,
+            "mae": 0.0
+          },
+          "hop_6_plus": {
+            "count": 0,
+            "exact_precision": 0.0,
+            "mae": NaN
+          },
+          "all_nonzero": {
+            "count": 1237,
+            "exact_precision": 1.0,
+            "mae": 0.0
+          }
+        },
+        "cohomowind_w1": {
+          "hop_0_same": {
+            "count": 659,
+            "exact_precision": 1.0,
+            "mae": 0.0
+          },
+          "hop_1": {
+            "count": 0,
+            "exact_precision": 0.0,
+            "mae": NaN
+          },
+          "hop_2": {
+            "count": 944,
+            "exact_precision": 1.0,
+            "mae": 0.0
+          },
+          "hop_3_to_5": {
+            "count": 385,
+            "exact_precision": 1.0,
+            "mae": 0.0
+          },
+          "hop_6_plus": {
+            "count": 0,
+            "exact_precision": 0.0,
+            "mae": NaN
+          },
+          "all_nonzero": {
+            "count": 1329,
+            "exact_precision": 1.0,
+            "mae": 0.0
+          }
+        }
+      },
+      "export": {
+        "relative_windings_json": "benchmarks/exports/PHerc1447_ctrl/relative_windings.json",
+        "same_windings_json": "benchmarks/exports/PHerc1447_ctrl/same_windings.json",
+        "summary": {
+          "relative_collections": 812,
+          "relative_points": 6308,
+          "relative_pairs": 78462,
+          "same_collections": 876,
+          "same_points": 6972,
+          "max_relative_span": 28,
+          "mean_relative_chain_len": 7.768472906403941,
+          "mean_same_chain_len": 7.958904109589041
+        }
+      },
+      "figure": "benchmarks/figures/fig4_pherc1447_multihop.png"
+    }
+  ],
+  "full_ring_monodromy": [
+    {
+      "scroll": "PHerc0139",
+      "gt_sense": "ACW",
+      "inferred_sense": "ACW",
+      "correct": true,
+      "method": "monodromy_hodge_l1",
+      "confidence": 0.598,
+      "E_cw": 40.97,
+      "E_acw": 27.54,
+      "runtime_sec": 7.56
+    },
+    {
+      "scroll": "PHercParis4",
+      "gt_sense": "CW",
+      "inferred_sense": "CW",
+      "correct": true,
+      "method": "spiral_pitch",
+      "confidence": 0.5518,
+      "E_cw": 228.49,
+      "E_acw": 228.49,
+      "runtime_sec": 15.0
+    },
+    {
+      "scroll": "PHerc0332 (unread)",
+      "gt_sense": "unlabeled_grand_prize",
+      "inferred_sense": "ACW",
+      "method": "monodromy_hodge_l1",
+      "confidence": 0.523,
+      "E_cw": 73.78,
+      "E_acw": 67.3,
+      "runtime_sec": 7.19,
+      "exported_constraints": {
+        "relative_collections": 633,
+        "relative_points": 3072,
+        "relative_pairs": 12200,
+        "same_collections": 194,
+        "same_points": 1920,
+        "max_relative_span": 17,
+        "mean_relative_chain_len": 4.8530805687203795,
+        "mean_same_chain_len": 9.896907216494846
+      }
+    }
+  ]
+}

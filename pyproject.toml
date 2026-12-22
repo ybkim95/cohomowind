@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cohomowind"
+version = "0.1.0"
+description = "Homology-certified automated winding-constraint extraction and monodromy-consistent sheet-graph solver for Vesuvius Challenge scrolls"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "numcodecs>=0.12",
+    "tifffile>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "matplotlib>=3.8", "scikit-image>=0.22"]
+
+[project.scripts]
+cohomowind = "cohomowind.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cohomowind*"]
